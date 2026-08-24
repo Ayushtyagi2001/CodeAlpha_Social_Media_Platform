@@ -1,0 +1,13 @@
+{
+  "name":"codealpha-social-media-platform",
+  "version":"1.0.0",
+  "description":"Full-stack social media platform for CodeAlpha Task 2",
+  "main":"server.js",
+  "scripts":{"start":"node server.js","dev":"node server.js"},
+  "dependencies":{
+    "bcryptjs":"^2.4.3",
+    "express":"^5.1.0",
+    "express-session":"^1.18.2"
+  },
+  "engines":{"node":">=24.15.0"}
+}

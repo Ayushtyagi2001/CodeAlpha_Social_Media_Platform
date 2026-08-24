@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NOVA Social — CodeAlpha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="#">NOVA<span>●</span></a>
+ <div class="search"><span>⌕</span><input id="search" placeholder="Search people"></div>
+ <div class="actions"><button id="themeBtn">◐</button><button id="loginBtn">Login</button></div>
+</header>
+
+<main class="layout">
+ <aside class="left-col">
+  <div class="profile-card" id="myProfile"></div>
+  <nav class="side-nav"><a class="active" href="#feed">⌂ <span>Home feed</span></a><a href="#discover">✦ <span>Discover</span></a><a href="#profileView">◎ <span>Profile</span></a></nav>
+ </aside>
+
+ <section class="feed" id="feed">
+  <div class="feed-head"><div><span class="eyebrow">COMMUNITY</span><h1>For you</h1></div><button id="refreshBtn">↻ Refresh</button></div>
+  <div class="composer">
+   <img id="composerAvatar" src="https://i.pravatar.cc/80?img=12" alt="">
+   <div class="composer-body"><textarea id="postContent" placeholder="Share something with your community..."></textarea><div class="composer-foot"><input id="postImage" placeholder="Optional image URL"><button id="postBtn">Publish</button></div></div>
+  </div>
+  <div id="feedList"></div>
+ </section>
+
+ <aside class="right-col" id="discover">
+  <div class="panel"><span class="eyebrow">DISCOVER</span><h2>People to follow</h2><div id="peopleList"></div></div>
+  <div class="panel tips"><span class="eyebrow">NOVA NOTE</span><p>Good communities grow from useful conversations. Share, listen and build.</p></div>
+ </aside>
+</main>
+
+<section class="profile-view" id="profileView">
+ <div id="profileContent"></div>
+</section>
+
+<div class="modal" id="authModal"><div class="modal-card"><button class="close" data-close="authModal">×</button><span class="eyebrow">ACCOUNT</span><h2 id="authTitle">Welcome back.</h2>
+<form id="authForm"><div id="nameWrap" class="field hidden"><label>Name</label><input id="authName"></div><div id="usernameWrap" class="field hidden"><label>Username</label><input id="authUsername"></div><div class="field"><label>Email or username</label><input id="authEmail" required></div><div class="field"><label>Password</label><input id="authPassword" type="password" minlength="6" required></div><button class="primary" id="authSubmit">Login</button></form>
+<button class="switch" id="switchAuth">New here? Create an account</button><p id="authMsg" class="msg"></p></div></div>
+
+<div class="modal" id="commentModal"><div class="modal-card"><button class="close" data-close="commentModal">×</button><span class="eyebrow">COMMENTS</span><h2>Conversation</h2><div id="commentsList"></div><form id="commentForm"><input type="hidden" id="commentPostId"><div class="comment-input"><input id="commentText" placeholder="Write a comment..." required><button>Send</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
